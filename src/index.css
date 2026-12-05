@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* ==========================================================================
+     ECHO — LUMENVERSE DESIGN SYSTEM (Light Theme Default Tokens)
+     "Knowledge is not stored. It lives, connects, evolves, and reveals itself."
+     ========================================================================== */
+  --bg-primary: #F4F0E8;
+  --bg-sidebar: #EAEFEA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F8FBF9;
+  --text-primary: #12232A;
+  --text-secondary: #526469;
+  --border-color: #DCE6E2;
+
+  /* Semantic Accent Tokens (Light Mode - WCAG 2.2 AA 4.5:1+ contrast verified) */
+  --accent-primary: #0F7666;
+  --accent-secondary: #0D6355;
+  --accent-ai: #6347A6;
+  --accent-warning: #C2463D;
+  --text-on-accent: #FFFFFF;
+
+  /* Compatibility Aliases mapped to LUMENVERSE tokens */
+  --action-primary: var(--accent-primary);
+  --accent-gold: var(--accent-primary);
+  --status-success: var(--accent-primary);
+  --status-warning: var(--accent-warning);
+  --status-danger: var(--accent-warning);
+  --status-info: var(--accent-ai);
+
+  /* Raw LUMENVERSE Brand Reference Palette */
+  --lumen-void-ink: #0B1220;
+  --lumen-deep-ocean: #102A33;
+  --lumen-mint: #43E0C1;
+  --lumen-electric-jade: #16B99A;
+  --lumen-solar-coral: #FF786B;
+  --lumen-nebula-violet: #A78BFA;
+  --lumen-moon-ivory: #F4F0E8;
+  --lumen-stardust-grey: #9BAAB5;
+
+  /* Layered Glass & Illumination Tokens */
+  --glass-surface: rgba(255, 255, 255, 0.86);
+  --glow-primary: rgba(15, 118, 102, 0.14);
+  --glow-ai: rgba(99, 71, 166, 0.14);
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+  /* ==========================================================================
+     ECHO — LUMENVERSE DESIGN SYSTEM (Dark Theme Tokens)
+     ========================================================================== */
+  --bg-primary: #0B1220;
+  --bg-sidebar: #091019;
+  --bg-surface: #10202B;
+  --bg-elevated: #162C37;
+  --text-primary: #F4F0E8;
+  --text-secondary: #9BAAB5;
+  --border-color: #263C47;
+
+  /* Semantic Accent Tokens (Dark Mode - WCAG 2.2 AA contrast verified) */
+  --accent-primary: #43E0C1;
+  --accent-secondary: #16B99A;
+  --accent-ai: #A78BFA;
+  --accent-warning: #FF786B;
+  --text-on-accent: #0B1220;
+
+  /* Compatibility Aliases */
+  --action-primary: var(--accent-primary);
+  --accent-gold: var(--accent-primary);
+  --status-success: var(--accent-primary);
+  --status-warning: var(--accent-warning);
+  --status-danger: var(--accent-warning);
+  --status-info: var(--accent-ai);
+
+  /* Layered Glass & Illumination Tokens */
+  --glass-surface: rgba(16, 32, 43, 0.84);
+  --glow-primary: rgba(67, 224, 193, 0.14);
+  --glow-ai: rgba(167, 139, 250, 0.14);
+}
+
+/* ==========================================================================
+   PHASE 2 — GLOBAL RESPONSIVE FOUNDATION
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main,
+section,
+article,
+aside,
+header,
+footer,
+nav,
+form {
+  min-width: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  max-width: 100%;
+}
+
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+.lumen-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.lumen-card-item {
+  min-width: 0;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layered Glass Surface Utility */
+.lumen-glass {
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lumen-ambient-glow {
+  background-image:
+    radial-gradient(circle at 12% 0%, var(--glow-primary), transparent 38%),
+    radial-gradient(circle at 88% 8%, var(--glow-ai), transparent 38%);
+}
+
+/* Gentle Constellation Node Pulse */
+@keyframes lumenPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.12);
+  }
+}
+
+.lumen-node-pulse {
+  animation: lumenPulse 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Subtle Website Entrance & Interactive Micro-Animations */
+@keyframes lumenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lumenScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lumen-enter {
+  animation: lumenEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lumen-scale-in {
+  animation: lumenScaleIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lumen-card-interactive {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.lumen-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 10px 24px -12px var(--glow-primary);
+}
+
+/* Unified LUMENVERSE Button System (Consistent Ravel Sizing & Same Color Tokens) */
+.lumen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lumen-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.lumen-btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.lumen-btn-sm {
+  min-height: 34px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0.625rem;
+}
+
+.lumen-btn-md {
+  min-height: 40px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.75rem;
+}
+
+.lumen-btn-lg {
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.lumen-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px -4px var(--glow-primary);
+}
+
+.lumen-btn-primary:hover:not(:disabled) {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px var(--glow-primary);
+}
+
+.lumen-btn-ai {
+  background-color: var(--accent-ai);
+  color: var(--text-on-accent);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px -4px var(--glow-ai);
+}
+
+.lumen-btn-ai:hover:not(:disabled) {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px var(--glow-ai);
+}
+
+.lumen-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.lumen-btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+
+.lumen-btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.lumen-btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+}
+
+.lumen-btn-icon {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.lumen-btn-icon:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+}
+
+.lumen-btn-icon:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.lumen-chip {
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+
+.lumen-chip:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.lumen-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Accessible WCAG 2.2 AA Focus Rings */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced Motion Compliance (System or User Setting) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion ::before,
+.reduce-motion ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Refined Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}

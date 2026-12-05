@@ -1,0 +1,6 @@
+{
+  "name": "ECHO AI — Organizational Memory Platform",
+  "description": "AI-Powered Organizational Memory and Intelligence Platform featuring Forgotten Knowledge Discovery, Hybrid RAG Retrieval, Knowledge Graph, Memory Timeline, and Decision Intelligence.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
